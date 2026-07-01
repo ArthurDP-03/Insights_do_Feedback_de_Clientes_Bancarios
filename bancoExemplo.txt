@@ -1,0 +1,71 @@
+-- Banco de Dados: BancoIA
+
+CREATE TABLE Usuario (
+    idUsuario INT PRIMARY KEY IDENTITY(1,1),
+    idade INT NOT NULL,
+    cidade VARCHAR(100) NOT NULL,
+    segmento VARCHAR(20) NOT NULL,
+    tempoClienteMeses INT NOT NULL
+);
+
+CREATE TABLE Conta (
+    idConta INT PRIMARY KEY IDENTITY(1,1),
+    idUsuario INT NOT NULL UNIQUE,
+    tipoConta VARCHAR(20) NOT NULL,
+    saldo DECIMAL(12,2) NOT NULL DEFAULT 0,
+    statusConta VARCHAR(20) NOT NULL DEFAULT 'Ativa',
+    FOREIGN KEY (idUsuario) REFERENCES Usuario(idUsuario)
+);
+
+CREATE TABLE Cartao (
+    idCartao INT PRIMARY KEY IDENTITY(1,1),
+    idUsuario INT NOT NULL,
+    categoria VARCHAR(20) NOT NULL,
+    limite DECIMAL(12,2) NOT NULL,
+    statusCartao VARCHAR(20) NOT NULL DEFAULT 'Ativo',
+    FOREIGN KEY (idUsuario) REFERENCES Usuario(idUsuario)
+);
+
+CREATE TABLE Transacao (
+    idTransacao INT PRIMARY KEY IDENTITY(1,1),
+    idUsuario INT NOT NULL,
+    tipo VARCHAR(20) NOT NULL,
+    valor DECIMAL(12,2) NOT NULL,
+    statusTransacao VARCHAR(20) NOT NULL,
+    FOREIGN KEY (idUsuario) REFERENCES Usuario(idUsuario)
+);
+
+CREATE TABLE Atendimento (
+    idAtendimento INT PRIMARY KEY IDENTITY(1,1),
+    idUsuario INT NOT NULL,
+    canal VARCHAR(20) NOT NULL,
+    assunto VARCHAR(100) NOT NULL,
+    resolvido BIT NOT NULL DEFAULT 0,
+    FOREIGN KEY (idUsuario) REFERENCES Usuario(idUsuario)
+);
+
+INSERT INTO Usuario (idade,cidade,segmento,tempoClienteMeses) VALUES
+(25,'Curitiba','Varejo',24),
+(41,'São Paulo','Prime',60),
+(33,'Belo Horizonte','Varejo',18);
+
+INSERT INTO Conta (idUsuario,tipoConta,saldo,statusConta) VALUES
+(1,'Corrente',3500.00,'Ativa'),
+(2,'Corrente',18500.50,'Ativa'),
+(3,'Poupanca',9200.00,'Ativa');
+
+INSERT INTO Cartao (idUsuario,categoria,limite,statusCartao) VALUES
+(1,'Gold',8000,'Ativo'),
+(2,'Black',30000,'Ativo'),
+(3,'Platinum',15000,'Bloqueado');
+
+INSERT INTO Transacao (idUsuario,tipo,valor,statusTransacao) VALUES
+(1,'PIX',250.00,'Concluida'),
+(1,'DEBITO',89.90,'Concluida'),
+(2,'CREDITO',1250.00,'Pendente'),
+(3,'PIX',560.00,'Cancelada');
+
+INSERT INTO Atendimento (idUsuario,canal,assunto,resolvido) VALUES
+(1,'Chat','Problema com PIX',1),
+(2,'Telefone','Aumento de limite',1),
+(3,'Chat','Cartão bloqueado',0);
